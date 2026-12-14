@@ -1,9 +1,14 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vite';
 
-// https://vite.dev/config/
 export default defineConfig({
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
+  server: {
+    proxy: {
+      '/aic-api': {
+        target: 'https://api.artic.edu',
+        changeOrigin: true,
+        secure: true,
+        rewrite: (path) => path.replace(/^\/aic-api/, ''),
+      },
+    },
   },
-})
+});
